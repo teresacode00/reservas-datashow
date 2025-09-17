@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Reserva de Datashows</title>
+    <meta name="description" content="Sistema moderno para reserva e gerenciamento de equipamentos audiovisuais">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Tela de Login -->
+    <div id="loginScreen" class="screen active">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="datashow-icon">
+                    <svg width="80" height="80" viewBox="0 0 100 100" fill="none">
+                        <rect x="10" y="30" width="80" height="50" rx="5" fill="currentColor"/>
+                        <rect x="15" y="35" width="70" height="35" rx="3" fill="white"/>
+                        <circle cx="50" cy="52.5" r="8" fill="currentColor"/>
+                        <rect x="45" y="80" width="10" height="8" fill="currentColor"/>
+                        <rect x="30" y="88" width="40" height="4" rx="2" fill="currentColor"/>
+                    </svg>
+                </div>
+                <h1>Reserva de Datashows <br>CETI calisto lobo</h1>
+                <p>Sistema de Gerenciamento de Equipamentos</p>
+            </div>
+            
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Entrar</button>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Aplicação Principal -->
+    <div id="appScreen" class="screen">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="datashow-icon small">
+                        <svg width="32" height="32" viewBox="0 0 100 100" fill="none">
+                            <rect x="10" y="30" width="80" height="50" rx="5" fill="currentColor"/>
+                            <rect x="15" y="35" width="70" height="35" rx="3" fill="white"/>
+                            <circle cx="50" cy="52.5" r="8" fill="currentColor"/>
+                            <rect x="45" y="80" width="10" height="8" fill="currentColor"/>
+                            <rect x="30" y="88" width="40" height="4" rx="2" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <span>Reserva de Datashows</span>
+                </div>
+                
+                <nav class="nav">
+                    <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+                    <button class="nav-btn" data-view="nova-reserva">Nova Reserva</button>
+                    <button class="nav-btn" data-view="minhas-reservas">Minhas Reservas</button>
+                    <button class="nav-btn" data-view="disponibilidade">Disponibilidade</button>
+                    <button class="nav-btn admin-only" data-view="usuarios">Usuários</button>
+                </nav>
+                
+                <div class="user-menu">
+                    <span id="userName"></span>
+                    <button id="logoutBtn" class="btn btn-secondary">Sair</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Views -->
+        <main class="main-content">
+            <!-- Dashboard -->
+            <div id="dashboard" class="view active">
+                <div class="dashboard-header">
+                    <h2>Bem-vindo ao Sistema de Reservas</h2>
+                    <p>Gerencie suas reservas de equipamentos audiovisuais</p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Minhas Reservas</h3>
+                        <span id="myReservationsCount" class="stat-number">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Reservas Hoje</h3>
+                        <span id="todayReservationsCount" class="stat-number">0</span>
+                    </div>
+                    <div class="stat-card admin-only">
+                        <h3>Total Usuários</h3>
+                        <span id="totalUsersCount" class="stat-number">0</span>
+                    </div>
+                    <div class="stat-card admin-only">
+                        <h3>Total Reservas</h3>
+                        <span id="totalReservationsCount" class="stat-number">0</span>
+                    </div>
+                </div>
+
+                <div class="recent-reservations">
+                    <h3>Próximas Reservas</h3>
+                    <div id="upcomingReservations" class="reservations-list"></div>
+                </div>
+            </div>
+
+            <!-- Nova Reserva -->
+            <div id="nova-reserva" class="view">
+                <div class="view-header">
+                    <h2>Nova Reserva</h2>
+                    <p>Agende um equipamento para sua aula</p>
+                </div>
+                
+                <form id="reservaForm" class="form-container">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reservaData">Data</label>
+                            <input type="date" id="reservaData" name="data" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="reservaHorario">Horário</label>
+                            <select id="reservaHorario" name="horario" required>
+                                <option value="">Selecione o horário</option>
+                                <option value="07:00-08:40">07:00 - 08:40</option>
+                                <option value="08:50-10:30">08:50 - 10:30</option>
+                                <option value="10:40-12:20">10:40 - 12:20</option>
+                                <option value="13:30-15:10">13:30 - 15:10</option>
+                                <option value="15:20-17:00">15:20 - 17:00</option>
+                                <option value="19:00-20:40">19:00 - 20:40</option>
+                                <option value="20:50-22:30">20:50 - 22:30</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reservaEquipamento">Equipamento/Sala</label>
+                        <select id="reservaEquipamento" name="equipamento" required>
+                            <option value="">Selecione o equipamento</option>
+                            
+                            <option value="Datashow Sala 101">Datashow Sala 101</option>
+                            <option value="Datashow Sala 102">Datashow Sala 102</option>
+                            <option value="Datashow Sala 103">Datashow Sala 103</option>
+                            <option value="Datashow Auditório">Datashow Auditório</option>
+                            <option value="Datashow Laboratório">Datashow Laboratório</option>
+                            <option value="Datashow Móvel 01">Datashow Móvel 01</option>
+                            <option value="Datashow Móvel 02">Datashow Móvel 02</option>
+                        
+</select>
+                    </div>
+
+                    <!-- ️ Carrossel de Datashows -->
+                    <div class="carousel">
+                      <div class="carousel-images">
+                        <img src="imagensdt/dt1.png" alt="Datashow 1">
+                        <img src="imagensdt/dt2.png" alt="Datashow 2">
+                        <img src="imagensdt/dt3.png" alt="Datashow 3">
+                        <img src="imagensdt/dt4.png" alt="Datashow 4">
+                        <img src="imagensdt/dt5.png" alt="Datashow 5">
+                        <img src="imagensdt/dt6.png" alt="Datashow 6">
+                        <img src="imagensdt/dt7.png" alt="Datashow 7">
+                      </div>
+                    </div>
+
+                    <style>
+                      .carousel {
+                        position: relative;
+                        width: 100%;
+                        max-width: 400px;
+                        height: 220px;
+                        margin: 15px auto;
+                        overflow: hidden;
+                        border-radius: 12px;
+                        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+                      }
+                      .carousel-images {
+                        display: flex;
+                        transition: transform 0.5s ease-in-out;
+                      }
+                      .carousel-images img {
+                        width: 100%;
+                        height: 220px;
+                        object-fit: cover;
+                        flex-shrink: 0;
+                      }
+                      .prev, .next {
+                        position: absolute;
+                        top: 50%;
+                        transform: translateY(-50%);
+                        background: rgba(0,0,0,0.5);
+                        border: none;
+                        color: white;
+                        font-size: 24px;
+                        padding: 8px 12px;
+                        cursor: pointer;
+                        border-radius: 50%;
+                        z-index: 10;
+                      }
+                      .prev { left: 10px; }
+                      .next { right: 10px; }
+                      .prev:hover, .next:hover {
+                        background: rgba(0,0,0,0.8);
+                      }
+                    </style>
+
+                    <script>
+                      const carousel = document.querySelector('.carousel');
+                      const images = document.querySelector('.carousel-images');
+                      const slides = document.querySelectorAll('.carousel-images img');
+                      const totalSlides = slides.length;
+
+                      let index = 0;
+                      let interval = setInterval(nextSlide, 4000);
+
+                      function showSlide(i) {
+                        if (i < 0) index = totalSlides - 1;
+                        else if (i >= totalSlides) index = 0;
+                        else index = i;
+                        const slideWidth = carousel.clientWidth;
+                        images.style.transform = `translateX(${-index * slideWidth}px)`;
+                      }
+
+                      function nextSlide() { showSlide(index + 1); }
+                      function prevSlide() { showSlide(index - 1); }
+
+                      document.querySelector('.next').addEventListener('click', () => { nextSlide(); resetTimer(); });
+                      document.querySelector('.prev').addEventListener('click', () => { prevSlide(); resetTimer(); });
+
+                      function resetTimer() {
+                        clearInterval(interval);
+                        interval = setInterval(nextSlide, 4000);
+                      }
+
+                      let startX = 0;
+                      carousel.addEventListener('touchstart', e => { startX = e.touches[0].clientX; });
+                      carousel.addEventListener('touchend', e => {
+                        let endX = e.changedTouches[0].clientX;
+                        if (startX - endX > 50) { nextSlide(); resetTimer(); }
+                        else if (endX - startX > 50) { prevSlide(); resetTimer(); }
+                      });
+
+                      window.addEventListener('resize', () => showSlide(index));
+                    </script>
+
+                    
+                    <div class="form-group">
+                        <label for="reservaObservacoes">Observações (opcional)</label>
+                        <textarea id="reservaObservacoes" name="observacoes" rows="3"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Confirmar Reserva</button>
+                </form>
+            </div>
+
+            <!-- Minhas Reservas -->
+            <div id="minhas-reservas" class="view">
+                <div class="view-header">
+                    <h2>Minhas Reservas</h2>
+                    <div class="header-actions">
+                        <input type="text" id="searchReservas" placeholder="Buscar reservas..." class="search-input">
+                        <button id="exportReservas" class="btn btn-secondary">Exportar CSV</button>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table id="reservasTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Professor</th>
+                                <th>Data</th>
+                                <th>Horário</th>
+                                <th>Equipamento</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reservasTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Consultar Disponibilidade -->
+            <div id="disponibilidade" class="view">
+                <div class="view-header">
+                    <h2>Consultar Disponibilidade</h2>
+                    <p>Verifique a disponibilidade dos equipamentos</p>
+                </div>
+                
+                <div class="availability-filters">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="consultaData">Data</label>
+                            <input type="date" id="consultaData">
+                        </div>
+                        <div class="form-group">
+                            <label for="consultaEquipamento">Equipamento</label>
+                            <select id="consultaEquipamento">
+                                <option value="">Todos os equipamentos</option>
+                                <option value="Datashow Sala 101">Datashow Sala 101</option>
+                                <option value="Datashow Sala 102">Datashow Sala 102</option>
+                                <option value="Datashow Sala 103">Datashow Sala 103</option>
+                                <option value="Datashow Auditório">Datashow Auditório</option>
+                                <option value="Datashow Laboratório">Datashow Laboratório</option>
+                                <option value="Datashow Móvel 01">Datashow Móvel 01</option>
+                                <option value="Datashow Móvel 02">Datashow Móvel 02</option>
+                            </select>
+                        </div>
+                        <button id="consultarBtn" class="btn btn-primary">Consultar</button>
+                    </div>
+                </div>
+                
+                <div id="availabilityGrid" class="availability-grid"></div>
+            </div>
+
+            <!-- Usuários (Admin/Coordenação) -->
+            <div id="usuarios" class="view admin-only">
+                <div class="view-header">
+                    <h2>Gerenciar Usuários</h2>
+                    <div class="header-actions">
+                        <input type="text" id="searchUsuarios" placeholder="Buscar usuários..." class="search-input">
+                        <button id="addUserBtn" class="btn btn-primary">Novo Usuário</button>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table id="usuariosTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Email</th>
+                                <th>Papel</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usuariosTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal de Usuário -->
+    <div id="userModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="userModalTitle">Novo Usuário</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            
+            <form id="userForm" class="modal-form">
+                <input type="hidden" id="editUserId">
+                
+                <div class="form-group">
+                    <label for="userName">Nome</label>
+                    <input type="text" id="userFormName" name="nome" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="userEmail">Email</label>
+                    <input type="email" id="userFormEmail" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="userPassword">Senha</label>
+                    <input type="password" id="userFormPassword" name="senha" required>
+                </div>
+                
+                <div class="form-group admin-only">
+                    <label for="userRole">Papel</label>
+                    <select id="userFormRole" name="papel" required>
+                        <option value="professor">Professor</option>
+                        <option value="coordenacao">Coordenação</option>
+                        <option value="admin">Administrador</option>
+                    </select>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary modal-cancel">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Editar Reserva -->
+    <div id="reservaModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Editar Reserva</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            
+            <form id="editReservaForm" class="modal-form">
+                <input type="hidden" id="editReservaId">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editReservaData">Data</label>
+                        <input type="date" id="editReservaData" name="data" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editReservaHorario">Horário</label>
+                        <select id="editReservaHorario" name="horario" required>
+                            <option value="07:00-08:40">07:00 - 08:40</option>
+                            <option value="08:50-10:30">08:50 - 10:30</option>
+                            <option value="10:40-12:20">10:40 - 12:20</option>
+                            <option value="13:30-15:10">13:30 - 15:10</option>
+                            <option value="15:20-17:00">15:20 - 17:00</option>
+                            <option value="19:00-20:40">19:00 - 20:40</option>
+                            <option value="20:50-22:30">20:50 - 22:30</option>
+                        
+</select>
+                    </div>
+
+                    <!-- 🎞️ Carrossel de Datashows -->
+                    <div class="carousel">
+                      <div class="carousel-images">
+                        <img src="datashow1.jpg" alt="Datashow 1">
+                        <img src="datashow2.jpg" alt="Datashow 2">
+                        <img src="datashow3.jpg" alt="Datashow 3">
+                        <img src="datashow4.jpg" alt="Datashow 4">
+                        <img src="datashow5.jpg" alt="Datashow 5">
+                        <img src="datashow6.jpg" alt="Datashow 6">
+                        <img src="datashow7.jpg" alt="Datashow 7">
+                      </div>
+
+                      <!-- Botões -->
+                      <button class="prev">&#10094;</button>
+                      <button class="next">&#10095;</button>
+                    </div>
+
+                    <style>
+                      .carousel {
+                        position: relative;
+                        width: 100%;
+                        max-width: 400px;
+                        height: 220px;
+                        margin: 15px auto;
+                        overflow: hidden;
+                        border-radius: 12px;
+                        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+                      }
+                      .carousel-images {
+                        display: flex;
+                        transition: transform 0.5s ease-in-out;
+                      }
+                      .carousel-images img {
+                        width: 100%;
+                        height: 220px;
+                        object-fit: cover;
+                        flex-shrink: 0;
+                      }
+                      .prev, .next {
+                        position: absolute;
+                        top: 50%;
+                        transform: translateY(-50%);
+                        background: rgba(0,0,0,0.5);
+                        border: none;
+                        color: white;
+                        font-size: 24px;
+                        padding: 8px 12px;
+                        cursor: pointer;
+                        border-radius: 50%;
+                        z-index: 10;
+                      }
+                      .prev { left: 10px; }
+                      .next { right: 10px; }
+                      .prev:hover, .next:hover {
+                        background: rgba(0,0,0,0.8);
+                      }
+                    </style>
+
+                    <script>
+                      const carousel = document.querySelector('.carousel');
+                      const images = document.querySelector('.carousel-images');
+                      const slides = document.querySelectorAll('.carousel-images img');
+                      const totalSlides = slides.length;
+
+                      let index = 0;
+                      let interval = setInterval(nextSlide, 4000);
+
+                      function showSlide(i) {
+                        if (i < 0) index = totalSlides - 1;
+                        else if (i >= totalSlides) index = 0;
+                        else index = i;
+                        const slideWidth = carousel.clientWidth;
+                        images.style.transform = `translateX(${-index * slideWidth}px)`;
+                      }
+
+                      function nextSlide() { showSlide(index + 1); }
+                      function prevSlide() { showSlide(index - 1); }
+
+                      document.querySelector('.next').addEventListener('click', () => { nextSlide(); resetTimer(); });
+                      document.querySelector('.prev').addEventListener('click', () => { prevSlide(); resetTimer(); });
+
+                      function resetTimer() {
+                        clearInterval(interval);
+                        interval = setInterval(nextSlide, 4000);
+                      }
+
+                      let startX = 0;
+                      carousel.addEventListener('touchstart', e => { startX = e.touches[0].clientX; });
+                      carousel.addEventListener('touchend', e => {
+                        let endX = e.changedTouches[0].clientX;
+                        if (startX - endX > 50) { nextSlide(); resetTimer(); }
+                        else if (endX - startX > 50) { prevSlide(); resetTimer(); }
+                      });
+
+                      window.addEventListener('resize', () => showSlide(index));
+                    </script>
+
+                </div>
+                
+                <div class="form-group">
+                    <label for="editReservaEquipamento">Equipamento/Sala</label>
+                    <select id="editReservaEquipamento" name="equipamento" required>
+                        <option value="Datashow Sala 101">Datashow Sala 101</option>
+                        <option value="Datashow Sala 102">Datashow Sala 102</option>
+                        <option value="Datashow Sala 103">Datashow Sala 103</option>
+                        <option value="Datashow Auditório">Datashow Auditório</option>
+                        <option value="Datashow Laboratório">Datashow Laboratório</option>
+                        <option value="Datashow Móvel 01">Datashow Móvel 01</option>
+                        <option value="Datashow Móvel 02">Datashow Móvel 02</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editReservaObservacoes">Observações</label>
+                    <textarea id="editReservaObservacoes" name="observacoes" rows="3"></textarea>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary modal-cancel">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast para mensagens -->
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
